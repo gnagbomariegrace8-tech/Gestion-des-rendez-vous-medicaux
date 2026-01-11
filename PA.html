@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="SantéPlus - Organisez vos rendez-vous médicaux en toute simplicité">
+    <link rel="stylesheet" href="PA.css" />
+    <title>SantéPlus - Votre santé, notre priorité</title>
+</head>
+<body>
+    <!-- Header avec navigation -->
+    <header>
+        <nav class="nav" role="navigation" aria-label="Navigation principale">
+            <a href="PA.html" class="logo">
+                <span aria-hidden="true">🏥</span>
+                SantéPlus
+            </a>
+            
+            <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
+                ☰
+            </button>
+            
+            <ul class="nav-links" role="menubar">
+                <li role="none"><a role="menuitem" href="PA.html" class="active">Accueil</a></li>
+                <li role="none"><a role="menuitem" href="servc.html">Services</a></li>
+                <li role="none"><a role="menuitem" href="doct.html">Médecins</a></li>
+                <li role="none"><a role="menuitem" href="telecons.html">Téléconsultation</a></li>
+                <li role="none"><a role="menuitem" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero" role="region" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <h1 id="hero-title">Organisez vos rendez-vous médicaux en toute simplicité</h1>
+                <p>Réduisez les temps d'attente et améliorez l'accès aux soins — prise de rendez-vous, téléconsultation et files d'attente virtuelle.</p>
+                <div class="hero-ctas">
+                    <a href="#login" class="btn accent">Se connecter</a>
+                    <a href="#signup" class="btn accent">S'inscrire</a>
+                    <a href="contact.html" class="btn outline">Nous contacter</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SantéPlus. Tous droits réservés. Votre santé, notre priorité.</p>
+        <p class="muted" style="font-size: 0.9rem; margin-top: 0.5rem;">
+            <a href="contact.html" style="color: var(--muted); text-decoration: none;">Contact</a> • 
+            <a href="#" style="color: var(--muted); text-decoration: none;">Confidentialité</a> • 
+            <a href="#" style="color: var(--muted); text-decoration: none;">Mentions légales</a>
+        </p>
+    </footer>
+
+    <script src="PA.js"></script>
+    <!-- Modal Rendez-vous -->
+<div id="booking-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Prendre un rendez-vous</h2>
+            <button class="modal-close" aria-label="Fermer">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="modal-fullname">Nom complet *</label>
+                    <input type="text" id="modal-fullname" name="fullname" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modal-email">Email *</label>
+                    <input type="email" id="modal-email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modal-phone">Téléphone *</label>
+                    <input type="tel" id="modal-phone" name="phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modal-specialty">Spécialité *</label>
+                    <select id="modal-specialty" name="specialty" class="form-control" required>
+                        <option value="">Choisir une spécialité</option>
+                        <option>Généraliste</option>
+                        <option>Pédiatre</option>
+                        <option>Gynécologue</option>
+                        <option>Dentiste</option>
+                        <option>Cardiologue</option>
+                        <option>Dermatologue</option>
+                    </select>
+                </div>
+                
+                <div class="form-inline">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="modal-date">Date *</label>
+                        <input type="date" id="modal-date" name="date" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="modal-time">Heure *</label>
+                        <input type="time" id="modal-time" name="time" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modal-symptoms">Symptômes / Raison de la consultation</label>
+                    <textarea id="modal-symptoms" name="symptoms" class="form-control" rows="3" placeholder="Décrivez brièvement..."></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn" style="flex: 1;">Confirmer le rendez-vous</button>
+                    <button type="button" class="btn outline modal-close" style="flex: 1;">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Connexion -->
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Se connecter</h2>
+            <button class="modal-close" aria-label="Fermer">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Adresse email *</label>
+                    <input type="email" id="login-email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Mot de passe *</label>
+                    <input type="password" id="login-password" name="password" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn accent" style="width: 100%; margin-top: 1rem;">
+                    Se connecter
+                </button>
+                
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                    Pas encore de compte ? 
+                    <a href="#signup-modal" style="color: var(--accent);">S'inscrire</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Création de compte -->
+<div id="signup-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Créer un compte gratuit</h2>
+            <button class="modal-close" aria-label="Fermer">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Nom complet *</label>
+                    <input type="text" id="signup-name" name="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-email">Adresse email *</label>
+                    <input type="email" id="signup-email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-phone">Numéro de téléphone *</label>
+                    <input type="tel" id="signup-phone" name="phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-birthdate">Date de naissance *</label>
+                    <input type="date" id="signup-birthdate" name="birthdate" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-password">Mot de passe *</label>
+                    <input type="password" id="signup-password" name="password" class="form-control" required minlength="8">
+                    <small style="color: var(--muted);">Minimum 8 caractères</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirmer le mot de passe *</label>
+                    <input type="password" id="signup-confirm-password" name="confirm_password" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="terms" required>
+                        J'accepte les <a href="#" style="color: var(--primary);">conditions d'utilisation</a> et la <a href="#" style="color: var(--primary);">politique de confidentialité</a> *
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="newsletter">
+                        Je souhaite recevoir les actualités et offres de SantéPlus
+                    </label>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn accent" style="flex: 1;">Créer mon compte</button>
+                    <button type="button" class="btn outline modal-close" style="flex: 1;">Annuler</button>
+                </div>
+                
+                <p style="text-align: center; margin-top: 1rem; color: var(--muted);">
+                    Déjà un compte ? <a href="#login" style="color: var(--primary);">Se connecter</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Modal Téléconsultation -->
+<div id="teleconsult-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Réserver une téléconsultation</h2>
+            <button class="modal-close" aria-label="Fermer">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="teleconsult-form">
+                <div class="form-group">
+                    <label for="tele-name">Nom complet *</label>
+                    <input type="text" id="tele-name" name="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tele-email">Email *</label>
+                    <input type="email" id="tele-email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tele-doctor">Choisir un médecin *</label>
+                    <select id="tele-doctor" name="doctor" class="form-control" required>
+                        <option value="">Sélectionner un médecin</option>
+                        <option>Dr. Aïcha Koné (Généraliste) - Disponible maintenant</option>
+                        <option>Dr. Jean Mbaye (Cardiologue) - Disponible demain</option>
+                        <option>Dr. Samuel Kouadio (Dermatologue) - Disponible cet après-midi</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tele-date">Date et heure *</label>
+                    <input type="datetime-local" id="tele-date" name="datetime" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tele-reason">Motif de la consultation *</label>
+                    <textarea id="tele-reason" name="reason" class="form-control" rows="3" required placeholder="Décrivez votre problème de santé..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="tele-terms" required>
+                        Je confirme avoir lu et compris les <a href="#" style="color: var(--primary);">modalités de la téléconsultation</a> *
+                    </label>
+                </div>
+                
+                <div style="margin: 1.5rem 0; padding: 1rem; background: #e8f5e9; border-radius: var(--radius);">
+                    <p style="margin: 0; color: #2e7d32;">
+                        <strong>📱 Comment ça marche :</strong><br>
+                        1. Vous recevrez un lien de connexion par email<br>
+                        2. Connectez-vous 5 minutes avant l'heure prévue<br>
+                        3. Ayez votre pièce d'identité à portée de main
+                    </p>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn accent" style="flex: 1;">Réserver ma téléconsultation</button>
+                    <button type="button" class="btn outline modal-close" style="flex: 1;">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
